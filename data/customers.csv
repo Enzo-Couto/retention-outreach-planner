@@ -1,0 +1,6 @@
+customer_id,days_since_activity,failed_payments,monthly_revenue,consent_to_contact
+demo-001,4,0,49.90,true
+demo-002,42,0,79.90,true
+demo-003,12,3,99.90,true
+demo-004,60,1,39.90,false
+demo-005,35,2,59.90,true
