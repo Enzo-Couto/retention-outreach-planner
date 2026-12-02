@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Iterable
 
@@ -66,9 +67,11 @@ def prioritize(records: Iterable[dict[str, str]]) -> list[dict[str, str]]:
 
         revenue = (row.get("monthly_revenue") or "").strip()
         try:
-            revenue_value = float(revenue)
-        except ValueError as exc:
+            revenue_value = Decimal(revenue)
+        except InvalidOperation as exc:
             raise ValueError(f"monthly_revenue must be numeric for {customer_id}") from exc
+        if not revenue_value.is_finite():
+            raise ValueError(f"monthly_revenue must be finite for {customer_id}")
         if revenue_value < 0:
             raise ValueError(f"monthly_revenue cannot be negative for {customer_id}")
 
