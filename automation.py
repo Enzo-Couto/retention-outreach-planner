@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+from collections import Counter
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Iterable
@@ -132,11 +133,9 @@ def main() -> None:
 
     queue = prioritize(read_customers(args.input))
     write_queue(queue, args.output)
-    counts: dict[str, int] = {}
-    for row in queue:
-        counts[row["priority"]] = counts.get(row["priority"], 0) + 1
+    counts = Counter(row["priority"] for row in queue)
     print(f"Dry run complete: {len(queue)} records queued in {args.output}.")
-    print("Priority counts: " + ", ".join(f"{key}={value}" for key, value in sorted(counts.items())))
+    print("Priority counts: " + ", ".join(f"{key}={value}" for key, value in sorted(counts.items(), key=lambda item: PRIORITY_ORDER[item[0]])))
 
 
 if __name__ == "__main__":

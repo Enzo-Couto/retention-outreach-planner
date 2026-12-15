@@ -51,7 +51,7 @@ The GitHub Actions workflow runs these tests and the sample dry run on every pus
 
 ```text
 Dry run complete: 5 records queued in output/action_queue.csv.
-Priority counts: HIGH=2, LOW=1, MEDIUM=1, SUPPRESSED=1
+Priority counts: HIGH=2, MEDIUM=1, LOW=1, SUPPRESSED=1
 ```
 
 ## Project structure
