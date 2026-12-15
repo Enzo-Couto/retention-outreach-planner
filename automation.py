@@ -44,7 +44,7 @@ def _non_negative_int(value: str, field: str, customer_id: str) -> int:
 
 
 def prioritize(records: Iterable[dict[str, str]]) -> list[dict[str, str]]:
-    queue: list[dict[str, str]] = []
+    queue: list[tuple[tuple[int, int, int, str], dict[str, str]]] = []
     seen_ids: set[str] = set()
 
     for row in records:
@@ -100,21 +100,18 @@ def prioritize(records: Iterable[dict[str, str]]) -> list[dict[str, str]]:
                 "No immediate retention signal.",
             )
 
-        queue.append({
+        # Highest priority first, then most failed payments, longest inactivity and id.
+        sort_key = (PRIORITY_ORDER[priority], -failed_payments, -inactive_days, customer_id)
+        queue.append((sort_key, {
             "customer_id": customer_id,
             "priority": priority,
             "recommended_action": action,
             "reason": reason,
             "monthly_revenue": f"{revenue_value:.2f}",
-            "_sort": str(PRIORITY_ORDER[priority]),
-            "_risk": str(-failed_payments),
-            "_inactive": str(-inactive_days),
-        })
+        }))
 
-    queue.sort(key=lambda item: (
-        int(item["_sort"]), int(item["_risk"]), int(item["_inactive"]), item["customer_id"]
-    ))
-    return [{field: row[field] for field in OUTPUT_FIELDS} for row in queue]
+    queue.sort(key=lambda item: item[0])
+    return [row for _, row in queue]
 
 
 def write_queue(rows: list[dict[str, str]], destination: Path) -> None:
