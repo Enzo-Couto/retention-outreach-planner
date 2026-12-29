@@ -39,11 +39,19 @@ python automation.py --input data/customers.csv --output output/action_queue.csv
 
 The repository includes GitHub Actions smoke checks that run the sample workflow on pushes and pull requests.
 
+## Tests
+
+```bash
+python -m unittest
+```
+
+The GitHub Actions workflow runs these tests and the sample dry run on every push and pull request.
+
 ## Example output
 
 ```text
 Dry run complete: 5 records queued in output/action_queue.csv.
-Priority counts: HIGH=2, LOW=1, MEDIUM=1, SUPPRESSED=1
+Priority counts: HIGH=2, MEDIUM=1, LOW=1, SUPPRESSED=1
 ```
 
 ## Project structure
@@ -54,7 +62,9 @@ Priority counts: HIGH=2, LOW=1, MEDIUM=1, SUPPRESSED=1
 ├── automation.py
 ├── data/
 │   └── customers.csv
-└── output/                 # generated locally
+├── output/                 # generated locally
+└── tests/
+    └── test_automation.py
 ```
 
 Use synthetic or appropriately authorized data only. This is an educational portfolio example, not a production retention system.

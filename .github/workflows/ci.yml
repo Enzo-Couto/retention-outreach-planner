@@ -4,6 +4,9 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   dry-run:
     runs-on: ubuntu-latest
@@ -12,5 +15,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Run unit tests
+        run: python -m unittest -v
       - name: Build sample retention queue
         run: python automation.py --input data/customers.csv --output output/action_queue.csv
